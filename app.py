@@ -222,7 +222,7 @@ class AzureAIAgentUI:
 
         content = " ".join([page.extract_text() for page in pdf_reader.pages])
 
-        
+        # print(content)
         return {
             "filename": file.name,
             "content_type": file.type,
@@ -239,7 +239,8 @@ class AzureAIAgentUI:
             file_info.append(f"- {file_data['filename']} ({file_data['content_type']}, {file_data['size']} bytes)\n{file_data['content']}")
         
         files_text = "\n".join(file_info)
-        
+
+        # print(files_text)
         prompt = f"""Please analyze the following document(s):
 
         **Document to analyze:**
@@ -276,7 +277,8 @@ class AzureAIAgentUI:
             
             # Create analysis prompt
             prompt = self.create_document_analysis_prompt(files)
-            
+            # with open("output.txt", 'w') as file:
+            #     file.write(prompt)
             # Create message
             with st.spinner("💬 Sending message to agent..."):
                 message = project.agents.messages.create(
